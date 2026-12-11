@@ -37,7 +37,7 @@ export function keySpecs(p: Product, locale: Locale): string[] {
       return [val[String(s.shape)] ?? String(s.shape), String(s.weight)];
     case 'string-set':
     case 'string-reel':
-      return [val[String(s.material)] ?? String(s.material), `${s.gauge} mm`, `${s.stringLength} m`];
+      return [val[String(s.material)] ?? String(s.material), `${Number(s.gauge).toFixed(2)} mm`, `${s.stringLength} m`];
     case 'balls':
     case 'padel-balls':
     case 'stage-balls':

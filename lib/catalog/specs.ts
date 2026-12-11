@@ -43,7 +43,7 @@ export function specRows(p: Product, d: Dict, locale: Locale): SpecRow[] {
       add('material', V[String(s.material)] ?? s.material);
       add('gauge', `${Number(s.gauge).toFixed(2)} mm`);
       add('stringLength', `${s.stringLength} ${uk ? 'м' : 'm'}`);
-      add('color', s.color);
+      add('color', V[String(s.color)] ?? s.color);
       break;
     case 'balls':
     case 'stage-balls':

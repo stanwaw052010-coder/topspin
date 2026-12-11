@@ -212,6 +212,8 @@ export const uk = {
       pattern: '16×19 — більше обертання, 18×20 — більше контролю й довговічність струн.',
     },
     values: {
+      // string colours, keyed as stored in the catalogue
+      Black: 'Чорний', Bronze: 'Бронзовий', Gold: 'Золотистий', Green: 'Зелений', Natural: 'Натуральний', Pink: 'Рожевий', Red: 'Червоний', Silver: 'Сріблястий',
       yes: 'Так',
       no: 'Ні',
       round: 'Кругла',

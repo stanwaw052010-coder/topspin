@@ -50,8 +50,8 @@ export function Gallery({ images, alt, badges }: { images: string[]; alt: string
       </div>
 
       {/* desktop */}
-      <div className="hidden gap-3 lg:grid lg:grid-cols-[5.5rem_1fr]">
-        <ul className="flex flex-col gap-2">
+      <div className={`hidden gap-3 lg:grid ${images.length > 1 ? 'lg:grid-cols-[5.5rem_1fr]' : 'lg:grid-cols-1'}`}>
+        {images.length > 1 && <ul className="flex flex-col gap-2">
           {images.map((src, k) => (
             <li key={src}>
               <button type="button" onClick={() => setI(k)} aria-label={fmt(d.product.views, { i: k + 1, n: images.length })} aria-current={k === i} className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-paper transition ${k === i ? 'ring-2 ring-graphite' : 'opacity-70 hover:opacity-100'}`}>
@@ -59,7 +59,7 @@ export function Gallery({ images, alt, badges }: { images: string[]; alt: string
               </button>
             </li>
           ))}
-        </ul>
+        </ul>}
         <div className="group relative aspect-square overflow-hidden rounded-[1rem] bg-paper">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={images[i]} className="absolute inset-0" initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>

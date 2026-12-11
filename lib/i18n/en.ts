@@ -214,6 +214,7 @@ export const en: Dict = {
       pattern: '16×19 gives more spin; 18×20 gives more control and longer string life.',
     },
     values: {
+      Black: 'Black', Bronze: 'Bronze', Gold: 'Gold', Green: 'Green', Natural: 'Natural', Pink: 'Pink', Red: 'Red', Silver: 'Silver',
       yes: 'Yes',
       no: 'No',
       round: 'Round',

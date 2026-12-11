@@ -389,9 +389,9 @@ const padels: Product[] = [
 ];
 
 /* ---------- STRINGS ---------- */
-interface StringIn extends Base { material: 'poly' | 'multi' | 'gut' | 'synthetic'; gauge: number; length: number; color: string; colorHex: string; play: PlayProfile; reel?: boolean }
+interface StringIn extends Base { material: 'poly' | 'multi' | 'gut' | 'synthetic'; gauge: number; length: number; color: string; colorHex: string; play: PlayProfile; reel?: boolean; images?: number }
 function stringP(s: StringIn): Product {
-  const b = base(s, 'strings', s.reel ? 'string-reel' : 'string-set', 2);
+  const b = base(s, 'strings', s.reel ? 'string-reel' : 'string-set', s.images ?? 2);
   return {
     ...b,
     specs: { material: s.material, gauge: s.gauge, stringLength: s.length, color: s.color },
@@ -547,4 +547,12 @@ const gift: Product = {
   variants: ['1000', '2000', '3000', '5000', '10000'].map((v) => ({ id: `${giftBase.sku}-${v}`, sku: `${giftBase.sku}-${v}`, size: v, stock: 999, showroom: true, price: Number(v) })),
 } as Product;
 
-export const seedProducts: Product[] = [...rackets, ...juniors, ...padels, ...strings, ...ballProducts, ...stageBalls, ...padelBalls, ...shoes, ...apparelP, ...bags, ...accessories, gift];
+/* ---------- NEW ARRIVALS ----------
+ * Declared after everything else on purpose: SKUs are numbered in declaration order, so adding
+ * products here never renumbers existing SKUs (stock overrides, CSV and BAS rows key on them). */
+const newStrings: Product[] = [
+  stringP({ brand: 'luxilon', name: 'Element 125 Reel 200 m', slug: 'luxilon-element-125-reel', price: 6799, isNew: true, popularity: 30, createdAt: '2026-12-11', material: 'poly', gauge: 1.25, length: 200, color: 'Bronze', colorHex: '#a8672e', reel: true, images: 1, play: { power: 6, control: 8, spin: 7, comfort: 8 }, tagline: P('Найм’якший поліестер у лінійці Luxilon', 'The softest polyester in the Luxilon range'), description: P('Ко-поліестер на технології Multi-Mono: відчуття й контроль поліестеру, але м’якше для руки — менше вібрації на ударі. Калібр 1.25 мм, бронзовий колір, виготовлено в Бельгії. 200 метрів — це близько 16 перетяжок: вигідно, якщо ви граєте кілька разів на тиждень або тренуєте групу.', 'A co-polyester built with Multi-Mono technology: polyester feel and control, but gentler on the arm with less vibration at impact. 1.25 mm gauge, bronze, made in Belgium. 200 metres is about 16 restrings — worth it if you play several times a week or coach a group.') }),
+  stringP({ brand: 'solinco', name: 'Confidential Pink 120 Reel 200 m', slug: 'solinco-confidential-pink-120-reel', price: 5299, isNew: true, popularity: 30, createdAt: '2026-12-11', material: 'poly', gauge: 1.2, length: 200, color: 'Pink', colorHex: '#f0379b', reel: true, images: 1, play: { power: 6, control: 9, spin: 8, comfort: 6 }, tagline: P('Контроль, що довго тримає натяг', 'Control that holds its tension'), description: P('Ко-поліестер Solinco Confidential у яскраво-рожевому кольорі. Ця струна відома тим, що довго тримає натяг і дає точний контроль на повному замаху. Тонкий калібр 1.20 мм краще «чіпляє» м’яч і дає більше відчуття, але зношується швидше за 1.25 — для гравців, які не рвуть струни щотижня. 200 метрів — це близько 16 перетяжок.', 'Solinco Confidential co-polyester in bright pink. It is known for holding tension well and giving precise control on full swings. The thin 1.20 mm gauge bites the ball and adds feel, but wears faster than a 1.25 — for players who don’t break strings every week. 200 metres is about 16 restrings.') }),
+];
+
+export const seedProducts: Product[] = [...rackets, ...juniors, ...padels, ...strings, ...newStrings, ...ballProducts, ...stageBalls, ...padelBalls, ...shoes, ...apparelP, ...bags, ...accessories, gift];
