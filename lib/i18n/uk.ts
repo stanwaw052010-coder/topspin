@@ -213,7 +213,7 @@ export const uk = {
     },
     values: {
       // string colours, keyed as stored in the catalogue
-      Black: 'Чорний', Bronze: 'Бронзовий', Gold: 'Золотистий', Green: 'Зелений', Natural: 'Натуральний', Pink: 'Рожевий', Red: 'Червоний', Silver: 'Сріблястий',
+      Black: 'Чорний', Bronze: 'Бронзовий', Gold: 'Золотистий', Green: 'Зелений', Natural: 'Натуральний', Pink: 'Рожевий', Red: 'Червоний', Silver: 'Сріблястий', Orange: 'Помаранчевий', Yellow: 'Жовтий', Blue: 'Темно-синій', Aqua: 'Бірюзовий', White: 'Білий',
       yes: 'Так',
       no: 'Ні',
       round: 'Кругла',
